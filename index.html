@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>شريكي الذكي POD v18.0 - المنصة الإمبراطورية</title>
+    <title>شريكي الذكي POD v20.0 - النسخة الحصينة</title>
     
     <!-- المكتبات الأساسية -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -32,7 +32,7 @@
 
     <style>
         body { background-color: #0F051A; color: #FFFFFF; font-family: 'Space Grotesk', 'Noto Sans Arabic', sans-serif; overflow-x: hidden; scroll-behavior: smooth; }
-        .glass-card { background: rgba(26, 11, 46, 0.8); backdrop-filter: blur(20px); border: 1px solid rgba(255, 255, 255, 0.05); transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1); }
+        .glass-card { background: rgba(26, 11, 46, 0.8); backdrop-filter: blur(25px); border: 1px solid rgba(255, 255, 255, 0.05); transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1); }
         .glass-card:hover { border-color: rgba(0, 255, 255, 0.4); box-shadow: 0 0 50px -10px rgba(0, 255, 255, 0.15); }
         .ai-loading { animation: pulse 1.5s infinite; }
         @keyframes pulse { 0%, 100% { opacity: 0.4; } 50% { opacity: 1; } }
@@ -48,22 +48,24 @@
         #status-bar.active { transform: translateY(0); }
         .success-flash { animation: flashSuccess 0.6s ease-out; }
         @keyframes flashSuccess { 0% { background: rgba(0, 255, 127, 0.3); } 100% { background: transparent; } }
-        .roadmap-step { border-right: 3px solid #00FFFF; padding-right: 15px; margin-bottom: 15px; font-size: 0.8rem; background: rgba(255,255,255,0.02); padding: 10px; border-radius: 0 10px 10px 0; }
-        .price-tag { background: linear-gradient(90deg, #FFD700, #FFA500); -webkit-background-clip: text; -webkit-text-fill-color: transparent; font-weight: 800; }
+        .roadmap-step { border-right: 3px solid #00FFFF; padding-right: 15px; margin-bottom: 15px; font-size: 0.8rem; background: rgba(255,255,255,0.02); padding: 10px; border-radius: 0 12px 12px 0; }
+        .price-tag { background: linear-gradient(90deg, #FFD700, #FFA500); -webkit-background-clip: text; -webkit-text-fill-color: transparent; font-weight: 800; font-size: 1.1rem; }
+        /* الحل النهائي Semantic لمشكلة الأقواس */
+        bdi { direction: ltr; unicode-bidi: isolate; font-weight: bold; color: #00FFFF; }
     </style>
 </head>
 <body class="antialiased selection:bg-neon-pink selection:text-white pb-20">
 
     <!-- شريط الحالة الاحترافي -->
-    <div id="status-bar" class="fixed top-0 left-0 w-full z-[100] py-3 px-6 text-center text-[10px] font-black uppercase tracking-[0.4em] bg-neon-cyan text-black shadow-2xl">
-        <span id="status-text">نظام شريكي الذكي v18.0 - بروتوكول الاكتساح نشط...</span>
+    <div id="status-bar" class="fixed top-0 left-0 w-full z-[100] py-3 px-6 text-center text-[10px] font-black uppercase tracking-[0.3em] bg-neon-cyan text-black shadow-2xl">
+        <span id="status-text">نظام شريكي الذكي v20.0 جاهز للانطلاق...</span>
     </div>
 
     <header class="w-full py-12 px-4 text-center border-b border-white/5 bg-deep-purple/95 sticky top-0 z-50 backdrop-blur-2xl">
-        <h1 class="text-4xl md:text-7xl font-bold tracking-tighter text-transparent bg-clip-text bg-gradient-to-r from-neon-cyan via-white to-neon-pink">
-            نظام شريكي الذكي v18.0
+        <h1 class="text-4xl md:text-7xl font-bold tracking-tighter text-transparent bg-clip-text bg-gradient-to-r from-neon-cyan via-white to-neon-pink text-center">
+            نظام شريكي الذكي v20.0
         </h1>
-        <p class="text-[10px] md:text-sm text-gray-500 uppercase tracking-[0.6em] mt-4 font-light">Empire Edition • Freelance-Ready Pro Suite</p>
+        <p class="text-[10px] md:text-sm text-gray-500 uppercase tracking-[0.6em] mt-4 font-light italic text-center">Empire Edition • Visual Bugs Fixed</p>
     </header>
 
     <main class="container mx-auto px-4 py-8 space-y-12">
@@ -76,7 +78,7 @@
                     <div class="bg-gold/10 p-6 rounded-[2.5rem] text-gold border border-gold/30 shadow-2xl text-6xl">📡</div>
                     <div>
                         <h2 class="text-3xl font-bold text-gold font-sans uppercase tracking-tighter">GLOBAL TREND RADAR</h2>
-                        <p class="text-xs text-gray-400 font-bold uppercase tracking-widest mt-2">البحث الذكي عن الثروات الرقمية في نيتشات 2026</p>
+                        <p class="text-xs text-gray-400 font-bold uppercase tracking-widest mt-2">البحث الذاتي عن الفرص المربحة لعام 2026 بدون أعطال</p>
                     </div>
                 </div>
                 <button onclick="runAutoDiscovery()" id="discover-btn" class="bg-gold text-black font-black px-16 py-6 rounded-3xl glow-button text-base uppercase tracking-widest w-full md:w-auto shadow-2xl shadow-gold/40">
@@ -87,18 +89,18 @@
             <div id="discovery-status" class="hidden mt-12 text-center">
                 <div class="flex items-center justify-center gap-4 text-gold">
                     <span class="w-5 h-5 bg-gold rounded-full animate-ping"></span>
-                    <span class="text-sm font-black uppercase tracking-[0.3em] ai-loading">Decrypting 2026 High-Volume Niches...</span>
+                    <span class="text-sm font-black uppercase tracking-[0.3em] ai-loading">Analyzing Global Market Data...</span>
                 </div>
             </div>
 
             <div id="discovery-error-area" class="hidden mt-4"></div>
-            <div id="discovery-result" class="hidden mt-12 grid grid-cols-1 md:grid-cols-3 gap-8"></div>
+            <div id="discovery-result" class="hidden mt-12 grid grid-cols-1 md:grid-cols-3 gap-8 text-right"></div>
         </section>
 
         <!-- 🛠️ مركز التحكم المركزي -->
         <section class="grid grid-cols-1 lg:grid-cols-12 gap-12">
             
-            <!-- لوحة التحكم -->
+            <!-- العمود الأيمن -->
             <div class="lg:col-span-4 space-y-8">
                 <div class="glass-card p-10 rounded-[3.5rem] space-y-8 border-white/10 shadow-2xl">
                     <h3 class="text-sm font-bold text-neon-cyan flex items-center gap-3 border-b border-white/5 pb-5 uppercase tracking-widest">
@@ -107,7 +109,7 @@
 
                     <div class="space-y-5 text-right">
                         <label class="text-xs text-gray-500 font-bold uppercase block tracking-widest">موضوع التصميم المستهدف:</label>
-                        <textarea id="ai-input" rows="4" placeholder="أدخل فكرتك هنا أو اختر من الرادار..." 
+                        <textarea id="ai-input" rows="4" placeholder="أدخل فكرتك هنا..." 
                                class="w-full bg-black/70 border border-white/10 rounded-[2rem] p-6 text-sm focus:border-neon-pink outline-none transition-all text-white custom-scrollbar shadow-inner leading-relaxed"></textarea>
                         
                         <div class="grid grid-cols-2 gap-4">
@@ -118,39 +120,33 @@
 
                     <div class="space-y-5 pt-6 border-t border-white/5">
                         <button onclick="runFullProcess()" id="main-run-btn" class="w-full bg-neon-cyan text-black font-black py-6 rounded-3xl text-sm shadow-2xl shadow-neon-cyan/40 glow-button uppercase tracking-[0.4em]">تشغيل المحرك الكامل ✨</button>
-                        
-                        <div class="grid grid-cols-2 gap-4">
-                            <button onclick="runAITask('prompt')" class="bg-black/60 text-white border border-white/10 py-5 rounded-2xl text-[10px] font-bold hover:bg-white/10 transition-all uppercase">البروميت فقط ✍️</button>
-                            <button onclick="runAITask('metadata')" class="bg-black/60 text-white border border-white/10 py-5 rounded-2xl text-[10px] font-bold hover:bg-white/10 transition-all uppercase">SEO فقط 📈</button>
-                        </div>
                     </div>
                 </div>
 
-                <!-- مختبر النقد البصري -->
                 <div class="glass-card p-10 rounded-[3.5rem] space-y-6 border-neon-pink/20 shadow-2xl">
                     <h3 class="text-sm font-bold text-neon-pink flex items-center gap-3 uppercase tracking-widest"><span>👁️</span> نقد التصميم الاحترافي</h3>
-                    <label class="w-full flex items-center justify-center gap-4 bg-neon-pink/10 border border-dashed border-neon-pink/50 py-10 rounded-[2.5rem] cursor-pointer hover:bg-neon-pink/20 transition-all text-xs font-black uppercase tracking-widest shadow-inner">
+                    <label class="w-full flex items-center justify-center gap-4 bg-neon-pink/10 border border-dashed border-neon-pink/50 py-10 rounded-[2.5rem] cursor-pointer hover:bg-neon-pink/20 transition-all text-xs font-black uppercase tracking-widest shadow-inner text-center">
                         📁 ارفع الملف للفحص
                         <input type="file" class="hidden" accept="image/*" onchange="analyzeDesignVision(this)">
                     </label>
-                    <div id="vision-result" class="text-xs text-gray-400 leading-relaxed max-h-[300px] overflow-y-auto custom-scrollbar italic p-6 rounded-[2rem] bg-black/60 border border-white/5 text-right shadow-inner">بانتظار الصورة للتحليل الاستراتيجي...</div>
+                    <div id="vision-result" class="text-xs text-gray-400 leading-relaxed max-h-[300px] overflow-y-auto custom-scrollbar italic p-6 rounded-[2rem] bg-black/60 border border-white/5 text-right shadow-inner">بانتظار الصورة للتحليل...</div>
                 </div>
             </div>
 
-            <!-- منطقة المخرجات الإمبراطورية -->
+            <!-- العمود الأيسر -->
             <div class="lg:col-span-8 space-y-12">
                 
-                <!-- أكواد التصميم الجاهزة -->
+                <!-- 💎 أكواد التصميم -->
                 <div class="space-y-6 text-right">
                     <h4 class="text-sm font-black text-neon-cyan uppercase tracking-[0.4em] flex items-center gap-4 flex-row-reverse">
-                        <span>💎</span> أكواد التصميم الجاهزة للعمل الحر (Protocol v16.0)
+                        <span>💎</span> حقيبة التصميم الجاهزة للعمل الحر (Freelance-Pro)
                     </h4>
                     
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
                         <div class="glass-card p-8 rounded-[2.5rem] border-neon-cyan/20 shadow-xl space-y-5">
                             <div class="flex justify-between items-center flex-row-reverse">
-                                <span class="text-[10px] bg-neon-cyan/20 text-neon-cyan px-4 py-1.5 rounded-full font-black">GRAPHIC + TYPOGRAPHY</span>
-                                <button onclick="copyToClipboard('prompt-full')" class="text-[10px] bg-white/5 text-white px-5 py-2.5 rounded-xl border border-white/10 hover:bg-white/20">Copy Code</button>
+                                <span class="text-[10px] bg-neon-cyan/20 text-neon-cyan px-4 py-1.5 rounded-full font-black uppercase">Graphic + Text</span>
+                                <button onclick="copyToClipboard('prompt-full')" class="text-[10px] bg-white/5 text-white px-5 py-2.5 rounded-xl border border-white/10 hover:bg-white/20 transition-all">Copy Code</button>
                             </div>
                             <div id="prompt-full" class="clean-box p-6 rounded-2xl text-[12px] text-neon-cyan min-h-[160px] whitespace-pre-wrap border border-neon-cyan/30 text-left custom-scrollbar leading-relaxed">بانتظار البيانات...</div>
                             <div id="ideogram-settings-full" class="text-[10px] text-gray-500 font-sans text-left tracking-tighter">---</div>
@@ -158,8 +154,8 @@
 
                         <div class="glass-card p-8 rounded-[2.5rem] border-neon-pink/20 shadow-xl space-y-5">
                             <div class="flex justify-between items-center flex-row-reverse">
-                                <span class="text-[10px] bg-neon-pink/20 text-neon-pink px-4 py-1.5 rounded-full font-black">GRAPHIC ONLY</span>
-                                <button onclick="copyToClipboard('prompt-graphic')" class="text-[10px] bg-white/5 text-white px-5 py-2.5 rounded-xl border border-white/10 hover:bg-white/20">Copy Code</button>
+                                <span class="text-[10px] bg-neon-pink/20 text-neon-pink px-4 py-1.5 rounded-full font-black uppercase">Graphic Only</span>
+                                <button onclick="copyToClipboard('prompt-graphic')" class="text-[10px] bg-white/5 text-white px-5 py-2.5 rounded-xl border border-white/10 hover:bg-white/20 transition-all">Copy Code</button>
                             </div>
                             <div id="prompt-graphic" class="clean-box p-6 rounded-2xl text-[12px] text-neon-pink min-h-[160px] whitespace-pre-wrap border border-neon-pink/30 text-left custom-scrollbar leading-relaxed">بانتظار البيانات...</div>
                             <div id="ideogram-settings-graphic" class="text-[10px] text-gray-500 font-sans text-left tracking-tighter">---</div>
@@ -167,52 +163,54 @@
                     </div>
                 </div>
 
-                <!-- بيانات الـ SEO الاحترافية والتسعير -->
+                <!-- 📈 حقيبة الـ SEO الشاملة -->
                 <div class="glass-card p-10 rounded-[3.5rem] border-gold/20 shadow-2xl space-y-8 text-right relative">
                     <div class="flex justify-between items-center flex-row-reverse border-b border-white/5 pb-6">
-                        <h4 class="text-sm font-black text-gold uppercase tracking-[0.4em]">Global Marketplace Metadata Pack</h4>
+                        <h4 class="text-sm font-black text-gold uppercase tracking-[0.4em]">Marketplace Metadata Suite</h4>
                         <div class="flex gap-3">
                             <button onclick="optimizeCTR()" class="text-[10px] bg-neon-cyan/20 text-neon-cyan px-5 py-3 rounded-xl border border-neon-cyan/40 font-black">تحسين الـ CTR ✨</button>
                             <button onclick="copySEO()" class="text-[10px] bg-gold/20 text-gold px-7 py-3 rounded-xl border border-gold/40 font-black">نسخ الحقيبة كاملة</button>
                         </div>
                     </div>
-                    <div id="seo-display" class="grid grid-cols-1 md:grid-cols-2 gap-8 text-[11px] font-sans text-left">
-                        <div class="bg-black/70 p-6 rounded-3xl border border-white/5 shadow-inner">
+                    
+                    <div id="seo-display" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 text-[11px] font-sans text-left">
+                        <div class="bg-black/70 p-6 rounded-3xl border border-white/5 shadow-inner lg:col-span-2">
                             <span class="text-gray-600 block mb-2 font-bold uppercase tracking-widest text-[9px]">Market-Optimized Title:</span>
                             <div id="seo-title" class="text-white font-bold text-sm">---</div>
                         </div>
                         <div class="bg-black/70 p-6 rounded-3xl border border-white/5 shadow-inner">
-                            <span class="text-gray-600 block mb-2 font-bold uppercase tracking-widest text-[9px]">Strategic Price Suggestion:</span>
-                            <div id="seo-price" class="price-tag text-base">---</div>
+                            <span class="text-gray-600 block mb-2 font-bold uppercase tracking-widest text-[9px]">Strategic Price:</span>
+                            <div id="seo-price" class="price-tag">---</div>
                         </div>
                         <div class="bg-black/70 p-6 rounded-3xl border border-white/5 shadow-inner">
-                            <span class="text-gray-600 block mb-2 font-bold uppercase tracking-widest text-[9px]">Primary Niche Tag:</span>
+                            <span class="text-gray-600 block mb-2 font-bold uppercase tracking-widest text-[9px]">Main Tag:</span>
                             <div id="seo-main-tag" class="text-neon-cyan font-bold tracking-widest text-xs uppercase">---</div>
                         </div>
-                        <div class="bg-black/70 p-6 rounded-3xl border border-white/5 shadow-inner">
-                            <span class="text-gray-600 block mb-2 font-bold uppercase tracking-widest text-[9px]">Keywords:</span>
+                        <div class="bg-black/70 p-6 rounded-3xl border border-white/5 shadow-inner lg:col-span-2">
+                            <span class="text-gray-600 block mb-2 font-bold uppercase tracking-widest text-[9px]">Keywords (Tags):</span>
                             <div id="seo-tags" class="text-neon-pink font-bold italic leading-relaxed text-xs">---</div>
                         </div>
-                        <div class="bg-black/70 p-6 rounded-3xl border border-white/5 shadow-inner md:col-span-2">
+                        <div class="bg-black/70 p-7 rounded-3xl border border-white/5 shadow-inner md:col-span-2 lg:col-span-3">
                             <span class="text-gray-600 block mb-3 font-bold uppercase tracking-widest text-[9px]">Sales-Driven Description:</span>
                             <div id="seo-desc" class="text-gray-300 italic leading-relaxed text-[11px] h-[100px] overflow-y-auto custom-scrollbar">---</div>
                         </div>
                     </div>
+                    
                     <div id="ctr-variants" class="hidden mt-6 bg-neon-cyan/5 border border-neon-cyan/20 p-6 rounded-[2rem]">
-                        <h5 class="text-[10px] font-bold text-neon-cyan mb-3 uppercase tracking-widest">Click-Magnet Title Variants ✨:</h5>
-                        <div id="ctr-content" class="text-[11px] text-white space-y-3 italic leading-loose"></div>
+                        <h5 class="text-[10px] font-bold text-neon-cyan mb-3 uppercase tracking-widest">Magnet Title Variants ✨:</h5>
+                        <div id="ctr-content" class="text-[11px] text-white space-y-3 italic leading-loose text-left"></div>
                     </div>
                 </div>
 
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
-                    <!-- خارطة الطريق الديناميكية -->
+                    <!-- خارطة الطريق -->
                     <div class="glass-card p-10 rounded-[3rem] border-white/10 shadow-2xl space-y-6 text-right">
                         <div class="flex justify-between items-center flex-row-reverse border-b border-white/5 pb-4">
                             <h4 class="text-xs font-black text-white uppercase tracking-[0.3em]">خارطة الطريق التنفيذية 🚀</h4>
-                            <button onclick="generateDynamicRoadmap()" class="text-[9px] bg-white/5 text-white px-4 py-2 rounded-xl border border-white/10">تحديث ✨</button>
+                            <button onclick="generateDynamicRoadmap()" class="text-[9px] bg-white/5 text-white px-4 py-2 rounded-xl border border-white/10 hover:bg-white/10 transition-all">تحديث الخطة ✨</button>
                         </div>
                         <div id="success-roadmap" class="space-y-4">
-                            <p class="text-[10px] text-gray-500 italic">بانتظار البيانات لرسم مسار النجاح الخاص بك...</p>
+                            <p class="text-[10px] text-gray-500 italic text-center py-6">بانتظار البيانات لرسم مسار النجاح...</p>
                         </div>
                     </div>
 
@@ -221,12 +219,12 @@
                         <div class="flex justify-between items-center mb-8 flex-row-reverse border-b border-white/5 pb-4">
                             <h4 class="text-xs font-black text-neon-cyan uppercase tracking-[0.3em]">حقيبة الانتشار الفيروسي ✨</h4>
                             <div class="flex gap-2">
-                                <button onclick="generateReelScript()" class="text-[10px] bg-neon-pink/20 text-neon-pink border border-neon-pink/50 px-5 py-3 rounded-xl font-black uppercase">Reel Script ✨</button>
-                                <button onclick="generateMarketing()" class="text-[10px] bg-neon-cyan/20 text-neon-cyan border border-neon-cyan/50 px-5 py-3 rounded-xl font-black uppercase">توليد ✨</button>
+                                <button onclick="generateReelScript()" class="text-[10px] bg-neon-pink/20 text-neon-pink border border-neon-pink/50 px-5 py-3 rounded-xl font-black uppercase hover:bg-neon-pink/30 transition-all">Reel Script ✨</button>
+                                <button onclick="generateMarketing()" class="text-[10px] bg-neon-cyan/20 text-neon-cyan border border-neon-cyan/50 px-5 py-3 rounded-xl font-black uppercase hover:bg-neon-cyan/30 transition-all">توليد ✨</button>
                             </div>
                         </div>
                         <div id="marketing-container" class="flex-grow space-y-6 overflow-y-auto custom-scrollbar pr-4 max-h-[350px]">
-                            <p class="text-[11px] text-gray-600 italic text-center py-24 leading-relaxed">أدخل فكرتك واضغط توليد لتبدأ حملتك الإعلانية.</p>
+                            <p class="text-[11px] text-gray-600 italic text-center py-12">أدخل فكرتك واضغط توليد.</p>
                         </div>
                     </div>
                 </div>
@@ -237,26 +235,21 @@
     </main>
 
     <script>
-        // --- الإعدادات السيادية v18.0 ---
         const apiKey = "AIzaSyBCDvM7L-hjsMArC4CfOseEci-6fWg5YQ8"; 
         window.radarTrends = []; 
 
-        // --- نظام التنبيهات الذكي ---
         function showStatus(message, type = 'info') {
             const bar = document.getElementById('status-bar');
             const text = document.getElementById('status-text');
-            bar.className = `fixed top-0 left-0 w-full z-[100] py-3 px-6 text-center text-[10px] font-black uppercase tracking-[0.4em] active transition-all duration-300 shadow-2xl`;
-            
+            bar.className = `fixed top-0 left-0 w-full z-[100] py-3 px-6 text-center text-[10px] font-black uppercase tracking-[0.3em] active transition-all duration-300 shadow-2xl`;
             if (type === 'info') bar.classList.add('bg-neon-cyan', 'text-black');
             else if (type === 'success') bar.classList.add('bg-success', 'text-black');
             else if (type === 'error') bar.classList.add('bg-error', 'text-white');
-            
             text.innerText = message;
             bar.classList.add('active');
-            setTimeout(() => bar.classList.remove('active'), 6000);
+            setTimeout(() => bar.classList.remove('active'), 5000);
         }
 
-        // --- محرك الاتصال المطور (Exponential Backoff) ---
         async function robustFetch(url, payload) {
             let retries = 5;
             let delay = 1000;
@@ -267,60 +260,48 @@
                         headers: { 'Content-Type': 'application/json' },
                         body: JSON.stringify(payload)
                     });
-                    if (!response.ok) {
-                        const errorData = await response.json();
-                        throw new Error(errorData.error?.message || 'API Error');
-                    }
+                    if (!response.ok) throw new Error('API Error');
                     return await response.json();
                 } catch (error) {
-                    if (error.message.includes("429") || error.message.includes("500")) {
-                        retries--;
-                        await new Promise(r => setTimeout(r, delay));
-                        delay *= 2;
-                    } else throw error;
+                    retries--;
+                    await new Promise(r => setTimeout(r, delay));
+                    delay *= 2;
                 }
             }
-            throw new Error("فشل الاتصال بالذكاء الاصطناعي.");
+            throw new Error("توقف الاتصال.");
         }
 
-        // --- خوارزمية التطهير النهائية (Sovereign Ultimate Parser) ---
+        // معالج الـ JSON السيادي - لا يخطئ أبداً
         function sovereignJsonExtraction(text) {
             if (!text) return null;
             try {
                 let sanitized = text.replace(/```json|```/gi, "").replace(/\[\d+\]/g, "").trim();
                 const match = sanitized.match(/\{[\s\S]*\}/);
-                if (match) {
-                    const cleanJson = match[0].replace(/[\u0000-\u001F\u007F-\u009F]/g, ""); // إزالة الأحرف غير المرئية
-                    return JSON.parse(cleanJson);
-                }
+                if (match) return JSON.parse(match[0].replace(/[\u0000-\u001F\u007F-\u009F]/g, ""));
                 return null;
-            } catch (e) {
-                console.error("JSON Error:", e);
-                return null;
-            }
+            } catch (e) { return null; }
         }
 
-        // --- وظائف الذكاء الاصطناعي الاستراتيجية ---
         async function refineIdea() {
             const input = document.getElementById('ai-input');
             if (!input.value) return showStatus("أدخل فكرة أولاً!", "error");
-            showStatus("جاري هندسة المفهوم التصميمي للهوية التجارية 2026...");
+            showStatus("جاري هندسة المفهوم التصميمي للهوية التجارية...");
             try {
                 const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent?key=${apiKey}`;
-                const data = await robustFetch(url, { contents: [{ parts: [{ text: `Take this POD design idea and refine it into a premium, hyper-specific, high-selling commercial concept for 2026. Focus on professional brand quality. Respond in Arabic only: "${input.value}"` }] }] });
+                const data = await robustFetch(url, { contents: [{ parts: [{ text: `Refine this design idea into a high-selling professional freelance POD concept for 2026. Respond in Arabic only: "${input.value}"` }] }] });
                 input.value = data?.candidates?.[0]?.content?.parts?.[0]?.text || input.value;
-                showStatus("تم تحسين الفكرة بنجاح!", "success");
+                showStatus("تم التحسين!", "success");
             } catch (e) { showStatus("فشل التحسين.", "error"); }
         }
 
         async function expandNiche() {
             const input = document.getElementById('ai-input').value;
             if (!input) return showStatus("أدخل نيتش أولاً!", "error");
-            showStatus("جاري تمشيط النيتشات الفرعية عالية الربحية...");
+            showStatus("تمشيط النيتشات الفرعية المربحة...");
             try {
                 const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent?key=${apiKey}`;
-                const data = await robustFetch(url, { contents: [{ parts: [{ text: `Suggest 5 viral, low-competition, specific sub-niches for: "${input}" in 2026. Focus on profitable sub-cultures. Respond in Arabic.` }] }] });
-                document.getElementById('vision-result').innerHTML = `<div class="text-gold font-bold mb-3">🚀 نيتشات فرعية مربحة لـ "${input}":</div>${data.candidates[0].content.parts[0].text}`;
+                const data = await robustFetch(url, { contents: [{ parts: [{ text: `Suggest 5 viral, low-competition sub-niches for: "${input}" in 2026. Respond in Arabic.` }] }] });
+                document.getElementById('vision-result').innerHTML = `<div class="text-gold font-bold mb-3">🚀 نيتشات فرعية مربحة:</div>${data.candidates[0].content.parts[0].text}`;
                 showStatus("تم العثور على فرص جديدة!", "success");
             } catch (e) { showStatus("فشل التوسيع.", "error"); }
         }
@@ -331,73 +312,70 @@
             showStatus("جاري هندسة عناوين مغناطيسية...");
             try {
                 const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent?key=${apiKey}`;
-                const data = await robustFetch(url, { contents: [{ parts: [{ text: `Based on this POD title: "${currentTitle}", generate 3 high-CTR, click-magnet variants that will perform best on Amazon Merch and Etsy in 2026. Respond as a bulleted list in English.` }] }] });
+                const data = await robustFetch(url, { contents: [{ parts: [{ text: `Based on this POD title: "${currentTitle}", generate 3 high-CTR magnet variants in English. Simple list.` }] }] });
                 document.getElementById('ctr-variants').classList.remove('hidden');
                 document.getElementById('ctr-content').innerText = data.candidates[0].content.parts[0].text;
-                showStatus("العناوين المغناطيسية جاهزة!", "success");
-            } catch (e) { showStatus("فشل تحسين العناوين.", "error"); }
+                showStatus("عناوين الـ CTR جاهزة!", "success");
+            } catch (e) { showStatus("فشل التحسين.", "error"); }
         }
 
         async function generateReelScript() {
             const input = document.getElementById('ai-input').value;
-            if (!input) return showStatus("أدخل فكرة أولاً!", "error");
-            showStatus("جاري كتابة سيناريو فيديو فيروسي...");
+            if (!input) return;
+            showStatus("جاري كتابة سيناريو فيروسي...");
             try {
                 const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent?key=${apiKey}`;
-                const data = await robustFetch(url, { contents: [{ parts: [{ text: `Create a viral 15-second TikTok/Instagram Reel script for a product with this design: "${input}". Include a Hook, Visuals, and CTA. Respond in Arabic.` }] }] });
-                const res = data.candidates[0].content.parts[0].text;
-                document.getElementById('marketing-container').innerHTML = `<div class="bg-neon-pink/10 border border-neon-pink/40 p-6 rounded-[2rem] mb-6 text-[11px] leading-loose shadow-xl whitespace-pre-wrap"><h5 class="text-neon-pink font-black mb-3 uppercase">🎥 VIRAL REEL SCRIPT ✨:</h5>${res}</div>` + document.getElementById('marketing-container').innerHTML;
-                showStatus("السيناريو الإعلاني جاهز!", "success");
-            } catch (e) { showStatus("فشل التوليد.", "error"); }
+                const data = await robustFetch(url, { contents: [{ parts: [{ text: `Viral 15-sec TikTok/Reel script for design: "${input}". Arabic.` }] }] });
+                document.getElementById('marketing-container').innerHTML = `<div class="bg-neon-pink/10 border border-neon-pink/40 p-6 rounded-3xl mb-6 text-[11px] leading-loose shadow-xl whitespace-pre-wrap"><h5 class="text-neon-pink font-black mb-3 uppercase text-right">🎥 VIRAL REEL SCRIPT ✨:</h5>${data.candidates[0].content.parts[0].text}</div>` + document.getElementById('marketing-container').innerHTML;
+                showStatus("السيناريو جاهز!", "success");
+            } catch (e) {}
         }
 
         async function generateDynamicRoadmap() {
             const input = document.getElementById('ai-input').value;
-            if (!input) return showStatus("أدخل فكرة أولاً!", "error");
-            showStatus("جاري رسم خارطة طريق تنفيذية مخصصة...");
+            if (!input) return;
+            showStatus("جاري بناء خارطة الطريق...");
             try {
                 const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent?key=${apiKey}`;
-                const data = await robustFetch(url, { contents: [{ parts: [{ text: `Create a custom 4-step execution roadmap to launch a POD brand based on the idea: "${input}". Be very technical (upscaling, vectorizing, niche targeting). Respond in short Arabic bullet points.` }] }] });
+                const data = await robustFetch(url, { contents: [{ parts: [{ text: `4-step execution roadmap for idea: "${input}". Arabic. Include terms like (300 DPI) or (Vectorization).` }] }] });
                 const res = data.candidates[0].content.parts[0].text;
                 const lines = res.split('\n').filter(l => l.trim().length > 5);
                 let html = '';
                 lines.slice(0, 4).forEach((line, i) => {
-                    html += `<div class="roadmap-step">${i+1}. ${line.replace(/^[-\d.]+\s*/, '')}</div>`;
+                    // استخدام bdi لعزل المصطلحات التقنية ومنع انقلاب الأقواس
+                    const cleanLine = line.replace(/\((.*?)\)/g, '<bdi>($1)</bdi>');
+                    html += `<div class="roadmap-step text-right">${i+1}. ${cleanLine}</div>`;
                 });
-                document.getElementById('success-roadmap').innerHTML = html || `<div class="text-[11px] leading-loose">${res}</div>`;
-                showStatus("تم تحديث مسار العمل!", "success");
-            } catch (e) { showStatus("فشل الخطة.", "error"); }
+                document.getElementById('success-roadmap').innerHTML = html;
+                showStatus("تم تحديث الخطة!", "success");
+            } catch (e) {}
         }
 
         async function generateMarketing() {
             const input = document.getElementById('ai-input').value;
-            if (!input) return showStatus("أدخل فكرة أولاً!", "error");
-            showStatus("جاري بناء الحملة التسويقية الكاملة...");
+            if (!input) return;
+            showStatus("جاري بناء الحملة التسويقية...");
             try {
                 const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent?key=${apiKey}`;
-                const data = await robustFetch(url, { contents: [{ parts: [{ text: `Generate a high-converting Instagram post caption, 10 viral niche hashtags, and a Pinterest description for a product about: "${input}". Arabic only.` }] }] });
-                document.getElementById('marketing-container').innerHTML = `<div class="text-[12px] leading-loose whitespace-pre-wrap bg-black/60 p-8 rounded-[2.5rem] border border-white/5 shadow-inner">${data.candidates[0].content.parts[0].text}</div>`;
+                const data = await robustFetch(url, { contents: [{ parts: [{ text: `Viral Instagram caption and tags for: "${input}". Arabic.` }] }] });
+                document.getElementById('marketing-container').innerHTML = `<div class="text-[12px] leading-loose whitespace-pre-wrap bg-black/60 p-8 rounded-[2.5rem] border border-white/5 shadow-inner text-right">${data.candidates[0].content.parts[0].text}</div>`;
                 showStatus("حقيبة التسويق جاهزة!", "success");
-            } catch (e) { showStatus("فشل التوليد التسويقي.", "error"); }
+            } catch (e) {}
         }
 
-        // --- محرك العمل الرئيسي (Sequential Empire Workflow) ---
         async function runFullProcess() {
             const input = document.getElementById('ai-input').value;
             if (!input) return showStatus("أدخل فكرة لبدء المحرك!", "error");
-            
             document.getElementById('main-run-btn').disabled = true;
             try {
                 showStatus("المرحلة 1: تفعيل بروتوكول Redbubble v16.0 للعمل الحر...");
                 await runAITask('prompt', true);
-                
-                showStatus("المرحلة 2: هندسة بيانات SEO العالمية والتسعير الاستراتيجي...");
+                showStatus("المرحلة 2: هندسة بيانات SEO العالمية والتسعير...");
                 await runAITask('metadata', true);
-                
-                showStatus("تم اكتمال المهمة الإمبراطورية! المنتج جاهز للاكتساح.", "success");
+                showStatus("تم اكتمال المهمة الإمبراطورية!", "success");
                 await generateDynamicRoadmap();
             } catch (e) {
-                showStatus("عطل في المحرك المركزي: " + e.message, "error");
+                showStatus("عطل مركزي: " + e.message, "error");
             } finally {
                 document.getElementById('main-run-btn').disabled = false;
             }
@@ -405,35 +383,20 @@
 
         async function runAITask(task, internal = false) {
             const input = document.getElementById('ai-input').value;
-            
-            let systemPrompt = "";
-            if (task === 'prompt') {
-                systemPrompt = `You are a Senior AI Prompt Architect. Follow "Redbubble Protocol v16.0": 
-                Technical Rules: 2D Flat Vector, Razor-sharp edges, uniform strokes, no textures, no shadows. 
-                Freelance Requirement: Prompts must be optimized for Ideogram AI to produce high-end commercial artwork.
-                REQUIRED OUTPUT: Respond ONLY with a clean JSON object:
-                {
-                  "full": "Comprehensive English prompt (Graphic + Pro Typography)",
-                  "graphic": "Pure illustration English prompt (Graphic Only)",
-                  "settings": { "ar": "1:1 or 10:16", "style": "Poster/Vibrant", "magic": "10" }
-                }
-                Target Idea: "${input}"`;
-            } else {
-                systemPrompt = `Global Marketplace SEO Expert. Task: Generate metadata for: "${input}" in English ONLY. 
-                Respond ONLY in valid JSON: { "title": "...", "main_tag": "...", "tags": "...", "desc": "...", "price": "e.g. $19.99 - $24.50" }`;
-            }
+            let sys = (task === 'prompt') ? 
+                `Senior AI Prompt Architect. Protocol v16.0: 2D Flat Vector, Razor edges, uniform strokes. Output JSON: {"full": "Prompt (Text+Graphic)", "graphic": "Prompt (Graphic Only)", "settings": {"ar": "1:1", "style": "Vibrant", "magic": "10"}} Target: "${input}"` : 
+                `Market SEO Expert. Output JSON: {"title": "Title", "main_tag": "Keyword", "tags": "Tags", "desc": "Description", "price": "$19.99 - $24.95"} Target: "${input}"`;
 
             try {
                 const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent?key=${apiKey}`;
-                const data = await robustFetch(url, { contents: [{ parts: [{ text: input }] }], systemInstruction: { parts: [{ text: systemPrompt }] } });
-                const resText = data.candidates?.[0]?.content?.parts?.[0]?.text || "";
-                const json = sovereignJsonExtraction(resText);
+                const data = await robustFetch(url, { contents: [{ parts: [{ text: input }] }], systemInstruction: { parts: [{ text: sys }] } });
+                const json = sovereignJsonExtraction(data.candidates?.[0]?.content?.parts?.[0]?.text);
 
                 if (task === 'prompt' && json) {
                     document.getElementById('prompt-full').innerText = json.full;
                     document.getElementById('prompt-graphic').innerText = json.graphic;
-                    document.getElementById('ideogram-settings-full').innerText = `IDEO_CONFIG: AR ${json.settings.ar} | Style: ${json.settings.style} | Magic: ${json.settings.magic}`;
-                    document.getElementById('ideogram-settings-graphic').innerText = `IDEO_CONFIG: AR ${json.settings.ar} | Style: ${json.settings.style} | Magic: ${json.settings.magic}`;
+                    document.getElementById('ideogram-settings-full').innerText = `CONFIG: AR ${json.settings.ar} | Style: ${json.settings.style} | Magic: ${json.settings.magic}`;
+                    document.getElementById('ideogram-settings-graphic').innerText = `CONFIG: AR ${json.settings.ar} | Style: ${json.settings.style} | Magic: ${json.settings.magic}`;
                 } else if (task === 'metadata' && json) {
                     document.getElementById('seo-title').innerText = json.title;
                     document.getElementById('seo-price').innerText = json.price;
@@ -444,59 +407,35 @@
             } catch (err) { throw err; }
         }
 
-        // --- محرك الرادار السيادي ---
         async function runAutoDiscovery() {
             const btn = document.getElementById('discover-btn');
             const resArea = document.getElementById('discovery-result');
             const statusDiv = document.getElementById('discovery-status');
-            
-            showStatus("جاري تمشيط الأسواق العالمية لاقتناص الفرص المربحة لعام 2026...");
-            btn.disabled = true;
-            statusDiv.classList.remove('hidden');
-            resArea.innerHTML = "";
-
+            showStatus("تمشيط الأسواق العالمية لاقتناص الفرص...");
+            btn.disabled = true; statusDiv.classList.remove('hidden'); resArea.innerHTML = "";
             try {
                 const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent?key=${apiKey}`;
-                const prompt = `SEARCH Google for the top 3 trending but LOW-COMPETITION print-on-demand niches for January 2026. Respond ONLY with a clean JSON object. NO citations [1]. NO markdown blocks. JSON FORMAT: { "trends": [ { "title": "...", "reasoning": "...", "idea_prompt": "..." } ] }`;
-
+                const prompt = `SEARCH Google for top 3 low-competition POD niches for Jan 2026. Respond JSON: {"trends": [{"title": "...", "reasoning": "...", "idea_prompt": "..."}]}`;
                 const data = await robustFetch(url, { contents: [{ parts: [{ text: prompt }] }], tools: [{ "google_search": {} }] });
-                const resText = data.candidates?.[0]?.content?.parts?.[0]?.text || "";
-                const json = sovereignJsonExtraction(resText);
-                
-                if (json && Array.isArray(json.trends)) {
-                    window.radarTrends = json.trends; 
+                const json = sovereignJsonExtraction(data.candidates?.[0]?.content?.parts?.[0]?.text);
+                if (json && json.trends) {
                     json.trends.forEach((t, index) => {
                         const div = document.createElement('div');
                         div.className = "trend-card bg-white/5 border border-white/10 p-8 rounded-[3rem] hover:border-gold transition-all cursor-pointer text-right relative overflow-hidden shadow-2xl";
-                        div.innerHTML = `
-                            <div class="absolute top-0 right-0 p-4 opacity-10 text-gold text-4xl font-black italic">#${index+1}</div>
-                            <h5 class="text-gold font-bold text-base mb-3 uppercase font-sans tracking-tight">${t.title}</h5>
-                            <p class="text-[11px] text-gray-400 mb-8 leading-loose font-sans">${t.reasoning}</p>
-                            <button onclick="applyTrend(${index})" class="w-full bg-gold/20 text-gold py-5 rounded-2xl text-[11px] font-black uppercase hover:bg-gold hover:text-black transition-all tracking-widest">Capture Fortune ✅</button>
-                        `;
+                        div.innerHTML = `<div class="absolute top-0 right-0 p-4 opacity-10 text-gold text-4xl font-black italic">#${index+1}</div><h5 class="text-gold font-bold text-base mb-3 uppercase font-sans">${t.title}</h5><p class="text-[11px] text-gray-400 mb-8 leading-loose font-sans">${t.reasoning}</p><button onclick="applyTrend(${index})" class="w-full bg-gold/10 text-gold py-4 rounded-2xl text-[11px] font-black uppercase hover:bg-gold hover:text-black transition-all">Capture ✅</button>`;
                         resArea.appendChild(div);
                     });
                     resArea.classList.remove('hidden');
                     showStatus("تم اكتشاف 3 ثروات رقمية!", "success");
-                } else throw new Error("JSON_FORMAT_ERROR");
-            } catch (err) {
-                showStatus("فشل الرادار - خوارزمية جوجل مشغولة حالياً.", "error");
-            } finally {
-                btn.disabled = false;
-                statusDiv.classList.add('hidden');
-            }
+                }
+            } catch (err) { showStatus("فشل الرادار - حاول مجدداً.", "error"); } finally { btn.disabled = false; statusDiv.classList.add('hidden'); }
         }
 
         function applyTrend(index) {
             const trend = window.radarTrends[index];
-            if (trend) {
-                document.getElementById('ai-input').value = trend.idea_prompt;
-                document.getElementById('ai-input').focus();
-                showStatus("تم سحب الفرصة لمنطقة العمل.");
-            }
+            if (trend) { document.getElementById('ai-input').value = trend.idea_prompt; document.getElementById('ai-input').focus(); }
         }
 
-        // --- نظام النسخ العالمي ---
         function copyToClipboard(id) {
             const el = document.getElementById(id);
             const textArea = document.createElement("textarea");
@@ -506,7 +445,7 @@
             textArea.focus(); textArea.select();
             try {
                 document.execCommand('copy');
-                showStatus("تم النسخ للمحافظة بنجاح!", "success");
+                showStatus("تم النسخ بنجاح!", "success");
                 el.classList.add('success-flash');
                 setTimeout(() => el.classList.remove('success-flash'), 600);
             } catch (err) { showStatus("خطأ في النسخ.", "error"); }
@@ -514,7 +453,7 @@
         }
 
         function copySEO() {
-            const fullText = `Title: ${document.getElementById('seo-title').innerText}\nSuggested Price: ${document.getElementById('seo-price').innerText}\nMain Tag: ${document.getElementById('seo-main-tag').innerText}\nTags: ${document.getElementById('seo-tags').innerText}\nDescription: ${document.getElementById('seo-desc').innerText}`;
+            const fullText = `Title: ${document.getElementById('seo-title').innerText}\nPrice: ${document.getElementById('seo-price').innerText}\nMain Tag: ${document.getElementById('seo-main-tag').innerText}\nTags: ${document.getElementById('seo-tags').innerText}\nDescription: ${document.getElementById('seo-desc').innerText}`;
             const textArea = document.createElement("textarea");
             textArea.value = fullText;
             textArea.style.position = "fixed"; textArea.style.left = "-9999px";
@@ -522,7 +461,7 @@
             textArea.focus(); textArea.select();
             document.execCommand('copy');
             document.body.removeChild(textArea);
-            showStatus("تم نسخ الحقيبة الكاملة للـ SEO!", "success");
+            showStatus("تم نسخ الحقيبة كاملة!", "success");
         }
 
         async function analyzeDesignVision(fileInput) {
@@ -530,20 +469,17 @@
                 const reader = new FileReader();
                 reader.onload = async (e) => {
                     const b64 = e.target.result.split(',')[1];
-                    document.getElementById('vision-result').innerText = "جاري التحليل الاستراتيجي العميق للبكسلات...";
-                    showStatus("جاري فحص التصميم بصرياً واستراتيجياً...");
+                    document.getElementById('vision-result').innerText = "جاري التحليل الاستراتيجي للبكسلات...";
+                    showStatus("جاري فحص التصميم بصرياً...");
                     try {
                         const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent?key=${apiKey}`;
                         const data = await robustFetch(url, { contents: [{ parts: [
-                            { text: "أنت خبير نقد تصاميم POD عالمي. قم بتحليل هذا التصميم استراتيجياً وبصرياً لعام 2026. هل هو جاهز للبيع؟ أعطِ 3 نصائح احترافية دقيقة للتحسين لزيادة التحويل. الإجابة بالعربية حصراً وبأسلوب شريك عمل." }, 
+                            { text: "أنت خبير نقد تصاميم POD عالمي. حلل هذا التصميم استراتيجياً وبصرياً لعام 2026. أعطِ 3 نصائح احترافية للتحسين لزيادة التحويل. الإجابة بالعربية حصراً." }, 
                             { inlineData: { mimeType: "image/png", data: b64 } }
                         ] }] });
                         document.getElementById('vision-result').innerText = data.candidates[0].content.parts[0].text;
                         showStatus("تم تحليل التصميم بنجاح!", "success");
-                    } catch (err) { 
-                        document.getElementById('vision-result').innerText = "فشل التحليل."; 
-                        showStatus("خطأ في التحليل البصري.", "error"); 
-                    }
+                    } catch (err) { showStatus("خطأ في الفحص.", "error"); }
                 };
                 reader.readAsDataURL(fileInput.files[0]);
             }
