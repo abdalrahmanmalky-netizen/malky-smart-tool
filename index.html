@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>شريكي الذكي POD v4.5 - محطة العمل الاحترافية</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;700&family=Noto+Sans+Arabic:wght@300;400;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'neon-pink': '#FF00FF',
+                        'neon-cyan': '#00FFFF',
+                        'deep-purple': '#0F051A',
+                        'card-dark': '#1A0B2E',
+                        'gold': '#FFD700',
+                        'success': '#00FF7F'
+                    },
+                    fontFamily: {
+                        sans: ['Space Grotesk', 'Noto Sans Arabic', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body { background-color: #0F051A; color: #FFFFFF; font-family: 'Space Grotesk', 'Noto Sans Arabic', sans-serif; overflow-x: hidden; }
+        .glass-card { background: rgba(26, 11, 46, 0.8); backdrop-filter: blur(10px); border: 1px solid rgba(255, 255, 255, 0.05); }
+        .ai-loading { animation: pulse 2s infinite; }
+        @keyframes pulse { 0%, 100% { opacity: 0.5; } 50% { opacity: 1; } }
+        .custom-scrollbar::-webkit-scrollbar { width: 4px; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #00FFFF; border-radius: 10px; }
+        input[type="radio"]:checked + label { border-color: #FF00FF; background: rgba(255, 0, 255, 0.1); color: white; }
+        .clean-box { font-family: 'Courier New', Courier, monospace; background: rgba(0,0,0,0.3); border: 1px solid rgba(0, 255, 255, 0.2); }
+        .glow-button { transition: all 0.3s ease; }
+        .glow-button:hover { transform: translateY(-2px); box-shadow: 0 0 15px rgba(0, 255, 255, 0.4); }
+    </style>
+</head>
+<body class="antialiased selection:bg-neon-pink selection:text-white pb-10">
+
+    <header class="w-full py-6 px-4 text-center border-b border-white/5 bg-deep-purple">
+        <h1 class="text-2xl md:text-4xl font-bold tracking-tighter text-transparent bg-clip-text bg-gradient-to-r from-neon-cyan via-white to-neon-pink">
+            نظام شريكي الذكي v4.5
+        </h1>
+        <p class="text-[10px] text-gray-500 mt-1 uppercase tracking-[0.2em]">Professional Partner Workflow • 2026 Optimized</p>
+    </header>
+
+    <main class="container mx-auto px-4 py-6 space-y-6">
+
+        <!-- Discovery Section -->
+        <section class="glass-card p-4 rounded-2xl border-gold/20">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-4">
+                <div class="flex items-center gap-3">
+                    <span class="text-3xl">📡</span>
+                    <div>
+                        <h2 class="text-lg font-bold text-gold">رادار الفرص المربحة</h2>
+                        <p class="text-[10px] text-gray-400">البحث الذاتي عن نيتشات 2026 قليلة المنافسة</p>
+                    </div>
+                </div>
+                <button onclick="runAutoDiscovery()" id="discover-btn" class="bg-gold text-black font-bold px-6 py-2 rounded-xl glow-button text-sm">
+                    انطلق يا شريكي 🔍
+                </button>
+            </div>
+            <div id="discovery-status" class="hidden mt-3 text-center text-[10px] text-gold ai-loading">جاري تمشيط بيانات الأسواق العالمية بواسطة Gemini...</div>
+            <div id="discovery-result" class="hidden mt-4 grid grid-cols-1 md:grid-cols-3 gap-3"></div>
+        </section>
+
+        <!-- Main Workspace -->
+        <section class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            
+            <!-- Right Column: Settings -->
+            <div class="lg:col-span-4 space-y-4">
+                <div class="glass-card p-5 rounded-2xl space-y-5">
+                    <h3 class="text-sm font-bold text-neon-cyan flex items-center gap-2">
+                        <span>⚙️</span> إعدادات البروتوكول
+                    </h3>
+
+                    <div class="space-y-2">
+                        <p class="text-[10px] text-gray-500 uppercase font-bold">نمط التصميم (Redbubble v16.0):</p>
+                        <div class="grid grid-cols-2 gap-2">
+                            <input type="radio" name="design_style" id="style_flat" value="flat" class="hidden" checked>
+                            <label for="style_flat" class="cursor-pointer border border-white/10 p-2 rounded-lg text-center text-[10px] transition-all">🎨 Flat Vector (Sharp)</label>
+                            
+                            <input type="radio" name="design_style" id="style_embroidery" value="embroidery" class="hidden">
+                            <label for="style_embroidery" class="cursor-pointer border border-white/10 p-2 rounded-lg text-center text-[10px] transition-all">🧵 Faux Embroidery</label>
+                        </div>
+                    </div>
+
+                    <div class="space-y-3">
+                        <p class="text-xs text-gray-400 font-bold">فكرة التصميم الأساسية:</p>
+                        <textarea id="ai-input" rows="3" placeholder="أدخل الفكرة هنا..." 
+                               class="w-full bg-black/40 border border-white/10 rounded-xl p-3 text-sm focus:border-neon-pink outline-none transition-all text-white"></textarea>
+                    </div>
+
+                    <div class="grid grid-cols-1 gap-2">
+                        <button onclick="runFullProcess()" class="bg-neon-cyan text-black font-black py-3 rounded-xl text-sm shadow-lg shadow-neon-cyan/20 glow-button">
+                            تنفيذ سير العمل الكامل ✨
+                        </button>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-2 text-[9px]">
+                        <button onclick="runAITask('prompt')" class="border border-white/10 py-2 rounded-lg hover:bg-white/5">توليد بروميت فقط</button>
+                        <button onclick="runAITask('metadata')" class="border border-white/10 py-2 rounded-lg hover:bg-white/5">توليد SEO فقط</button>
+                        <button onclick="generateDesignImage()" class="border border-neon-pink/30 text-neon-pink py-2 rounded-lg hover:bg-neon-pink/5">توليد المعاينة</button>
+                        <label class="cursor-pointer border border-dashed border-white/10 py-2 rounded-lg text-center hover:bg-white/5">
+                            نقد بصري
+                            <input type="file" class="hidden" accept="image/*" onchange="analyzeDesignVision(this)">
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Left Column: Outputs -->
+            <div class="lg:col-span-8 space-y-4">
+                
+                <!-- Clean Prompt Box -->
+                <div class="glass-card p-4 rounded-2xl border-neon-cyan/20">
+                    <div class="flex justify-between items-center mb-2">
+                        <h4 class="text-[11px] font-bold text-neon-cyan uppercase tracking-wider">البروميت الصافي (Prompt Only)</h4>
+                        <button onclick="copyToClipboard('prompt-display')" class="text-[9px] bg-neon-cyan/10 text-neon-cyan px-2 py-1 rounded hover:bg-neon-cyan/20">نسخ البروميت</button>
+                    </div>
+                    <div id="prompt-display" class="clean-box p-3 rounded-lg text-xs text-neon-cyan min-h-[60px] whitespace-pre-wrap select-all">
+                        بانتظار التوليد...
+                    </div>
+                </div>
+
+                <!-- SEO Data Display -->
+                <div class="glass-card p-4 rounded-2xl border-white/10">
+                    <div class="flex justify-between items-center mb-3">
+                        <h4 class="text-[11px] font-bold text-gold uppercase tracking-wider">بيانات الـ SEO (Redbubble Ready)</h4>
+                        <button onclick="copyToClipboard('seo-display')" class="text-[9px] bg-gold/10 text-gold px-2 py-1 rounded hover:bg-gold/20">نسخ الكل</button>
+                    </div>
+                    <div id="seo-display" class="grid grid-cols-1 md:grid-cols-2 gap-3 text-[10px]">
+                        <div class="bg-black/20 p-2 rounded border border-white/5">
+                            <span class="text-gray-500 block mb-1 font-bold">العنوان (Title):</span>
+                            <div id="seo-title" class="text-white font-bold">---</div>
+                        </div>
+                        <div class="bg-black/20 p-2 rounded border border-white/5">
+                            <span class="text-gray-500 block mb-1 font-bold">التاج الأساسي (Main Tag):</span>
+                            <div id="seo-main-tag" class="text-neon-pink font-bold">---</div>
+                        </div>
+                        <div class="bg-black/20 p-2 rounded border border-white/5 md:col-span-2">
+                            <span class="text-gray-500 block mb-1 font-bold">الوصف (Description):</span>
+                            <div id="seo-desc" class="text-gray-300 leading-relaxed italic">---</div>
+                        </div>
+                        <div id="seo-tags-container" class="bg-black/20 p-2 rounded border border-white/5 md:col-span-2">
+                            <span class="text-gray-500 block mb-1 font-bold">الكلمات المفتاحية (Tags):</span>
+                            <div id="seo-tags" class="text-neon-cyan">---</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Visual & Strategy Section -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="glass-card p-4 rounded-2xl border-neon-pink/20">
+                        <h4 class="text-[11px] font-bold text-neon-pink uppercase mb-3 text-center">معاينة التصميم (Imagen 4.0)</h4>
+                        <div id="image-container" class="flex items-center justify-center min-h-[200px] bg-black/40 rounded-xl relative overflow-hidden border border-white/5">
+                            <img id="design-img" src="" alt="" class="hidden max-h-[300px] rounded-lg shadow-2xl border border-white/10">
+                            <p id="img-placeholder" class="text-[10px] text-gray-600 italic">المعاينة ستظهر هنا</p>
+                        </div>
+                    </div>
+                    <div class="glass-card p-4 rounded-2xl border-white/10">
+                        <h4 class="text-[11px] font-bold text-gray-400 uppercase mb-3">التحليل الاستراتيجي (Strategic View)</h4>
+                        <div id="strategy-display" class="text-[10px] text-gray-400 leading-relaxed custom-scrollbar overflow-y-auto max-h-[200px]">
+                            سيظهر هنا نقد التصميم أو نصائح Gemini للنمو...
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+        // هامة جداً: ضع مفتاح الـ API الخاص بك هنا لكي يعمل الموقع عند الرفع
+        const apiKey = "AIzaSyBCDvM7L-hjsMArC4CfOseEci-6fWg5YQ8"; 
+
+        // --- Core Fetch Helper ---
+        async function robustFetch(url, payload) {
+            let retries = 5;
+            let delay = 1000;
+            while (retries > 0) {
+                try {
+                    const response = await fetch(url, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                    });
+                    if (!response.ok) throw new Error('API Response Error');
+                    return await response.json();
+                } catch (error) {
+                    retries--;
+                    if (retries === 0) throw error;
+                    await new Promise(r => setTimeout(r, delay));
+                    delay *= 2;
+                }
+            }
+        }
+
+        // --- Workflow Manager ---
+        async function runFullProcess() {
+            if(!document.getElementById('ai-input').value) return;
+            runAITask('prompt');
+            runAITask('metadata');
+            generateDesignImage();
+        }
+
+        // --- AI Tasks Logic ---
+        async function runAITask(task) {
+            const input = document.getElementById('ai-input').value;
+            if (!input) return;
+
+            const promptBox = document.getElementById('prompt-display');
+            const strategyBox = document.getElementById('strategy-display');
+            
+            let systemPrompt = "";
+            let userPrompt = input;
+
+            if (task === 'prompt') {
+                promptBox.innerText = "جاري التوليد...";
+                const style = document.querySelector('input[name="design_style"]:checked').value;
+                systemPrompt = `You are an AI Art Prompt Engineer. Create ONE professional prompt for Ideogram AI based on: "${input}". 
+                Mandatory Specs: ${style === 'flat' ? '2D Flat Vector illustration, clean sharp edges, minimal solid lines, no shadows' : 'Highly detailed faux embroidery texture, 3D stitched effect, raised thread look'}. 
+                Background: Solid high-contrast pink background (#FF00FF). 
+                Output ONLY the English prompt text. No intros or explanations.`;
+            } else if (task === 'metadata') {
+                systemPrompt = `You are a POD SEO expert. Generate metadata for the idea: "${input}". 
+                Respond ONLY with a valid JSON object: 
+                { "title": "Catchy Title", "main_tag": "Primary Keyword", "description": "Engaging descriptive text with keywords", "tags": "comma, separated, tags, list" }`;
+            }
+
+            try {
+                const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent?key=${apiKey}`;
+                const data = await robustFetch(url, { contents: [{ parts: [{ text: userPrompt }] }], systemInstruction: { parts: [{ text: systemPrompt }] } });
+                const result = data.candidates[0].content.parts[0].text;
+
+                if (task === 'prompt') {
+                    promptBox.innerText = result.trim();
+                } else if (task === 'metadata') {
+                    const cleanJson = result.replace(/```json|```/g, '').trim();
+                    const json = JSON.parse(cleanJson);
+                    document.getElementById('seo-title').innerText = json.title;
+                    document.getElementById('seo-main-tag').innerText = json.main_tag;
+                    document.getElementById('seo-desc').innerText = json.description;
+                    document.getElementById('seo-tags').innerText = json.tags;
+                }
+            } catch (err) {
+                console.error(err);
+                if(task === 'prompt') promptBox.innerText = "خطأ في الاتصال بالسيرفر. تأكد من الـ API Key.";
+            }
+        }
+
+        // --- Image Visualization ---
+        async function generateDesignImage() {
+            const input = document.getElementById('ai-input').value;
+            const promptBox = document.getElementById('prompt-display').innerText;
+            const imgEl = document.getElementById('design-img');
+            const placeholder = document.getElementById('img-placeholder');
+            
+            if (!input) return;
+            placeholder.innerText = "جاري رسم المعاينة...";
+            imgEl.classList.add('hidden');
+
+            try {
+                const finalPrompt = (promptBox.length > 20 && !promptBox.includes("جاري")) ? promptBox : `Flat vector art of ${input}, isolated on solid pink background`;
+                const url = `https://generativelanguage.googleapis.com/v1beta/models/imagen-4.0-generate-001:predict?key=${apiKey}`;
+                const payload = { instances: { prompt: finalPrompt }, parameters: { sampleCount: 1 } };
+                const res = await robustFetch(url, payload);
+                imgEl.src = `data:image/png;base64,${res.predictions[0].bytesBase64Encoded}`;
+                imgEl.classList.remove('hidden');
+                placeholder.classList.add('hidden');
+            } catch (e) {
+                placeholder.innerText = "فشل توليد الصورة.";
+            }
+        }
+
+        // --- Live Discovery Tool ---
+        async function runAutoDiscovery() {
+            const btn = document.getElementById('discover-btn');
+            const status = document.getElementById('discovery-status');
+            const resultArea = document.getElementById('discovery-result');
+            btn.disabled = true; status.classList.remove('hidden');
+            resultArea.innerHTML = "";
+
+            try {
+                const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent?key=${apiKey}`;
+                const prompt = "Using Google Search, find the 3 most trending but low-competition POD niches for 2026. Focus on Chaos Animals and Z-gen humor. Output as JSON: { \"trends\": [{\"title\": \"...\", \"reasoning\": \"...\", \"idea_prompt\": \"...\"}] }";
+                const data = await robustFetch(url, { 
+                    contents: [{ parts: [{ text: prompt }] }], 
+                    tools: [{ "google_search": {} }] 
+                });
+                
+                const jsonText = data.candidates[0].content.parts[0].text.replace(/```json|```/g, '').trim();
+                const json = JSON.parse(jsonText);
+                
+                json.trends.forEach(t => {
+                    const div = document.createElement('div');
+                    div.className = "bg-white/5 border border-white/10 p-3 rounded-xl hover:border-gold transition-all cursor-pointer";
+                    div.innerHTML = `<h5 class="text-gold font-bold text-[11px] mb-1">🚀 ${t.title}</h5><p class="text-[9px] text-gray-400 mb-2 leading-tight">${t.reasoning}</p><button onclick="selectTrend('${t.idea_prompt.replace(/'/g, "\\'")}')" class="w-full bg-gold/10 text-gold py-1 rounded-lg text-[9px] hover:bg-gold hover:text-black">اعتماد ✅</button>`;
+                    resultArea.appendChild(div);
+                });
+                resultArea.classList.remove('hidden');
+            } catch (err) {
+                console.error(err);
+            } finally {
+                btn.disabled = false;
+                status.classList.add('hidden');
+            }
+        }
+
+        function selectTrend(p) { 
+            document.getElementById('ai-input').value = p; 
+            window.scrollTo({ top: document.getElementById('ai-input').offsetTop - 100, behavior: 'smooth' });
+        }
+
+        async function analyzeDesignVision(input) {
+            if (input.files && input.files[0]) {
+                const reader = new FileReader();
+                reader.onload = async (e) => {
+                    const b64 = e.target.result.split(',')[1];
+                    const strategyBox = document.getElementById('strategy-display');
+                    strategyBox.innerText = "جاري تحليل التصميم بصرياً بالذكاء الاصطناعي...";
+                    try {
+                        const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent?key=${apiKey}`;
+                        const data = await robustFetch(url, { contents: [{ parts: [{ text: "Analyze this POD design for 2026 marketability. Provide feedback and tips in Arabic." }, { inlineData: { mimeType: "image/png", data: b64 } }] }] });
+                        strategyBox.innerText = data.candidates[0].content.parts[0].text;
+                    } catch (err) { strategyBox.innerText = "فشل التحليل البصري."; }
+                };
+                reader.readAsDataURL(input.files[0]);
+            }
+        }
+
+        function copyToClipboard(id) {
+            let text = "";
+            if (id === 'seo-display') {
+                text = `Title: ${document.getElementById('seo-title').innerText}\n` +
+                       `Main Tag: ${document.getElementById('seo-main-tag').innerText}\n` +
+                       `Description: ${document.getElementById('seo-desc').innerText}\n` +
+                       `Tags: ${document.getElementById('seo-tags').innerText}`;
+            } else {
+                text = document.getElementById(id).innerText;
+            }
+            navigator.clipboard.writeText(text);
+        }
+    </script>
+</body>
+</html>
